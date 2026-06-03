@@ -5,8 +5,9 @@
  */
 import axios from 'axios'
 
-// Vite dev server proxies /api -> http://localhost:8000 (see vite.config.js).
-export const api = axios.create({ baseURL: '/api' })
+// Dev: Vite proxies /api -> http://localhost:8000 (see vite.config.js).
+// Prod: set VITE_API_URL to the deployed backend, e.g. https://your-api.onrender.com/api
+export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' })
 
 const TOKEN_KEY = 'womenrise_token'
 
